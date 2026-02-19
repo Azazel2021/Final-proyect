@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversor de Divisas</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Conversor de Divisas</h1>
+        <form action="/convert" method="POST">
+          <div>
+            <label for="amount">Monto</label>
+            <input type="number" step="0.01" min="0.01" id="amount" name="amount" value="<%= form.amount %>" required />
+          </div>
+
+          <div>
+            <label for="fromCurrency">Desde</label>
+            <select id="fromCurrency" name="fromCurrency" required>
+              <% ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'BRL', 'CLP', 'GBP', 'JPY'].forEach(function(currency) { %>
+                <option value="<%= currency %>" <%= form.fromCurrency === currency ? 'selected' : '' %>><%= currency %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div>
+            <label for="toCurrency">Hacia</label>
+            <select id="toCurrency" name="toCurrency" required>
+              <% ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'BRL', 'CLP', 'GBP', 'JPY'].forEach(function(currency) { %>
+                <option value="<%= currency %>" <%= form.toCurrency === currency ? 'selected' : '' %>><%= currency %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div>
+            <button type="submit">Convertir</button>
+          </div>
+        </form>
+
+        <% if (error) { %>
+          <p class="error"><%= error %></p>
+        <% } %>
+
+        <% if (result) { %>
+          <p class="result">
+            <%= result.amount.toFixed(2) %> <%= result.fromCurrency %> = <%= result.result.toFixed(2) %> <%= result.toCurrency %>
+          </p>
+          <p>Tasa: 1 <%= result.fromCurrency %> = <%= result.rate.toFixed(6) %> <%= result.toCurrency %></p>
+        <% } %>
+      </section>
+
+      <section class="card">
+        <h2>Historial reciente</h2>
+        <% if (!history.length) { %>
+          <p>Aun no hay conversiones guardadas.</p>
+        <% } else { %>
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Operacion</th>
+                <th>Resultado</th>
+                <th>Tasa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% history.forEach(function(item) { %>
+                <tr>
+                  <td><%= item.created_at %></td>
+                  <td><%= Number(item.amount).toFixed(2) %> <%= item.from_currency %> -> <%= item.to_currency %></td>
+                  <td><%= Number(item.result).toFixed(2) %> <%= item.to_currency %></td>
+                  <td><%= Number(item.rate).toFixed(6) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>
