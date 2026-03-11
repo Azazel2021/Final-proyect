@@ -1,9 +1,14 @@
 ﻿const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 
+// ruta del archivo donde se guardará la base de datos SQLite
 const dbPath = path.join(__dirname, '..', '..', 'data', 'converter.db');
 const db = new sqlite3.Database(dbPath);
 
+/**
+ * Asegura que exista la tabla para historial de conversiones.
+ * Devuelve una promesa para poder esperar inicialización.
+ */
 function initializeDatabase() {
   return new Promise((resolve, reject) => {
     const sql = `
@@ -28,6 +33,9 @@ function initializeDatabase() {
   });
 }
 
+/**
+ * Inserta una fila en conversion_history.
+ */
 function saveConversion({ amount, fromCurrency, toCurrency, rate, result }) {
   return new Promise((resolve, reject) => {
     const sql = `
@@ -45,6 +53,10 @@ function saveConversion({ amount, fromCurrency, toCurrency, rate, result }) {
   });
 }
 
+/**
+ * Recupera las últimas conversiones guardadas, ordenadas por fecha.
+ * `limit` especifica cuántos registros devolver.
+ */
 function getRecentConversions(limit = 10) {
   return new Promise((resolve, reject) => {
     const sql = `

@@ -1,10 +1,16 @@
-﻿const axios = require('axios');
+﻿const axios = require('axios'); // cliente HTTP para llamadas externas
 
+// URL base de servicio de cambio; se puede configurar via .env
 const API_BASE_URL = process.env.EXCHANGE_API_URL || 'https://api.frankfurter.app';
 
+/**
+ * Llama a un servicio externo para convertir divisas.
+ * Valida los parámetros y estructura la respuesta.
+ */
 async function convertCurrency(amount, fromCurrency, toCurrency) {
   const normalizedAmount = Number(amount);
 
+  // validaciones básicas
   if (!Number.isFinite(normalizedAmount) || normalizedAmount <= 0) {
     throw new Error('El monto debe ser un numero mayor que cero.');
   }
@@ -17,6 +23,7 @@ async function convertCurrency(amount, fromCurrency, toCurrency) {
   }
 
   if (from === to) {
+    // misma moneda, tasa 1
     return {
       amount: normalizedAmount,
       fromCurrency: from,
