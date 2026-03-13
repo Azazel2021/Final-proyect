@@ -74,6 +74,12 @@ form > div {
   align-items: center;
 }
 
+/* último div del formulario contiene los botones; los apila verticalmente y con espacio */
+form > div:last-child {
+  flex-direction: column;
+  gap: 8px;
+}
+
 form > div > button {
   width: auto;
   min-width: 140px;
