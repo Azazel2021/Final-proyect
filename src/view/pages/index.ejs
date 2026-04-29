@@ -19,7 +19,7 @@
           <div>
             <label for="fromCurrency">Desde</label>
             <select id="fromCurrency" name="fromCurrency" required>
-              <% ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'BRL', 'CLP', 'GBP', 'JPY'].forEach(function(currency) { %>
+              <% ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'BRL', 'CLP', 'GBP', 'JPY', 'ISK'].forEach(function(currency) { %>
                 <option value="<%= currency %>" <%= form.fromCurrency === currency ? 'selected' : '' %>><%= currency %></option>
               <% }) %>
             </select>
@@ -28,7 +28,7 @@
           <div>
             <label for="toCurrency">Hacia</label>
             <select id="toCurrency" name="toCurrency" required>
-              <% ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'BRL', 'CLP', 'GBP', 'JPY'].forEach(function(currency) { %>
+              <% ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'BRL', 'CLP', 'GBP', 'JPY', 'ISK'].forEach(function(currency) { %>
                 <option value="<%= currency %>" <%= form.toCurrency === currency ? 'selected' : '' %>><%= currency %></option>
               <% }) %>
             </select>
